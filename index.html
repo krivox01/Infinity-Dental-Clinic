@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinity Dental Clinic – Indore | Modern Dental Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --primary: #0F4C81;
+    --primary-dark: #0a3563;
+    --primary-light: #1a6bba;
+    --secondary: #EAF4FF;
+    --accent: #00A8A8;
+    --accent-light: #00c9c9;
+    --bg: #FFFFFF;
+    --text: #1a2332;
+    --text-muted: #5a6a7a;
+    --border: #e0ecf8;
+    --shadow: 0 4px 24px rgba(15,76,129,0.10);
+    --shadow-hover: 0 12px 40px rgba(15,76,129,0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Open Sans', sans-serif; color: var(--text); background: var(--bg); overflow-x: hidden; }
+  h1,h2,h3,h4,h5 { font-family: 'Poppins', sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 20px rgba(15,76,129,0.07);
+    transition: all .3s;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px; box-shadow: 0 3px 12px rgba(15,76,129,0.3);
+  }
+  .nav-logo-text { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: var(--primary); line-height: 1.1; }
+  .nav-logo-sub { font-size: 10px; font-weight: 400; color: var(--accent); letter-spacing: .5px; }
+  .nav-links { display: flex; gap: 6px; align-items: center; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 13.5px; font-weight: 500; padding: 7px 13px; border-radius: 8px; transition: all .2s; }
+  .nav-links a:hover { color: var(--primary); background: var(--secondary); }
+  .nav-cta { background: var(--primary); color: white !important; border-radius: 8px !important; padding: 8px 18px !important; font-weight: 600 !important; transition: all .2s !important; }
+  .nav-cta:hover { background: var(--primary-dark) !important; box-shadow: 0 4px 16px rgba(15,76,129,0.3) !important; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--primary); border-radius: 2px; transition: .3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 71px; left: 0; right: 0;
+    background: white; padding: 20px 24px; border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(15,76,129,0.12);
+    flex-direction: column; gap: 4px; z-index: 999;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { text-decoration: none; color: var(--text); font-size: 15px; font-weight: 500; padding: 11px 14px; border-radius: 10px; transition: .2s; }
+  .mobile-menu a:hover { background: var(--secondary); color: var(--primary); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(15,76,129,0.88) 0%, rgba(0,168,168,0.7) 100%),
+      url('https://images.unsplash.com/photo-1588776814546-1ffbb5b16abe?w=1800&q=80') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 110px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(0,168,168,0.15) 0%, transparent 70%);
+    animation: pulse-bg 6s ease-in-out infinite;
+  }
+  @keyframes pulse-bg { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .hero-content { max-width: 780px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: white; padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 500;
+    margin-bottom: 28px; backdrop-filter: blur(8px);
+    animation: fadeInDown .8s ease both;
+  }
+  .hero-badge i { color: #ffd700; }
+  #hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; color: white;
+    line-height: 1.15; margin-bottom: 22px; letter-spacing: -0.5px;
+    animation: fadeInUp .9s .1s ease both;
+  }
+  #hero h1 span { color: #7ee8e8; }
+  #hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.88); line-height: 1.75;
+    max-width: 600px; margin: 0 auto 36px;
+    animation: fadeInUp .9s .2s ease both;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeInUp .9s .3s ease both; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 14px 30px; border-radius: 50px; font-size: 15px; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: none; transition: all .25s;
+    font-family: 'Poppins', sans-serif;
+  }
+  .btn-primary { background: white; color: var(--primary); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+  .btn-primary:hover { background: var(--secondary); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.25); }
+  .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.7); }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: white; transform: translateY(-3px); }
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; margin-top: 60px;
+    flex-wrap: wrap; animation: fadeInUp .9s .4s ease both;
+  }
+  .hero-stat { text-align: center; color: white; }
+  .hero-stat strong { display: block; font-size: 2rem; font-weight: 800; font-family: 'Poppins',sans-serif; line-height: 1; }
+  .hero-stat span { font-size: 12px; opacity: .8; letter-spacing: .5px; text-transform: uppercase; }
+  @keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block; background: var(--secondary); color: var(--accent);
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 50px; margin-bottom: 14px; border: 1px solid rgba(0,168,168,0.15);
+  }
+  .section-title { font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--primary); margin-bottom: 14px; line-height: 1.2; }
+  .section-sub { font-size: 16px; color: var(--text-muted); max-width: 560px; line-height: 1.7; }
+  .section-header { margin-bottom: 52px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-sub { margin: 0 auto; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--secondary); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img {
+    width: 100%; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(15,76,129,0.2);
+    aspect-ratio: 4/5; position: relative;
+  }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--primary); color: white;
+    padding: 20px 24px; border-radius: 18px;
+    text-align: center; box-shadow: var(--shadow-hover);
+  }
+  .about-badge strong { display: block; font-size: 2rem; font-weight: 800; font-family: 'Poppins',sans-serif; }
+  .about-badge span { font-size: 12px; opacity: .85; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 13px;
+    background: white; padding: 18px; border-radius: var(--radius-sm);
+    box-shadow: var(--shadow); transition: .25s;
+  }
+  .about-feature:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .about-feature-icon {
+    width: 42px; height: 42px; min-width: 42px; border-radius: 10px;
+    background: var(--secondary); display: flex; align-items: center; justify-content: center;
+    color: var(--primary); font-size: 18px;
+  }
+  .about-feature h4 { font-size: 13.5px; font-weight: 600; color: var(--primary); margin-bottom: 3px; }
+  .about-feature p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── SERVICES ── */
+  #services { background: white; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service-card {
+    background: white; border-radius: var(--radius); padding: 34px 28px;
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    transition: all .3s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 60px; height: 60px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--secondary), #d0e8ff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: var(--primary); margin-bottom: 22px;
+    transition: .3s;
+  }
+  .service-card:hover .service-icon { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; }
+  .service-card h3 { font-size: 17px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+  .service-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.7; }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--accent); font-size: 13px; font-weight: 600; margin-top: 16px;
+    text-decoration: none; transition: .2s;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ── APPOINTMENT ── */
+  #appointment {
+    background: linear-gradient(135deg, var(--primary) 0%, #0a3563 100%);
+    position: relative; overflow: hidden;
+  }
+  #appointment::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(0,168,168,0.15); pointer-events: none;
+  }
+  #appointment::after {
+    content: ''; position: absolute; bottom: -80px; left: -60px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(255,255,255,0.05); pointer-events: none;
+  }
+  .appt-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center; position: relative; z-index: 1; }
+  .appt-info .section-title { color: white; }
+  .appt-info .section-sub { color: rgba(255,255,255,0.75); }
+  .appt-perks { margin-top: 36px; display: flex; flex-direction: column; gap: 18px; }
+  .appt-perk { display: flex; align-items: center; gap: 14px; }
+  .appt-perk-icon { width: 40px; height: 40px; min-width: 40px; border-radius: 10px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #7ee8e8; font-size: 17px; }
+  .appt-perk span { color: rgba(255,255,255,0.85); font-size: 14px; }
+  .appt-form-card { background: white; border-radius: 24px; padding: 44px 40px; box-shadow: 0 24px 80px rgba(0,0,0,0.2); }
+  .appt-form-card h3 { font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 28px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 7px; letter-spacing: .2px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 13px 16px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 14px; font-family: 'Open Sans', sans-serif;
+    color: var(--text); background: white; outline: none; transition: .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,168,168,0.1); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn-submit {
+    width: 100%; padding: 15px; background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 700;
+    font-family: 'Poppins', sans-serif; cursor: pointer; transition: .25s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    letter-spacing: .3px;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(15,76,129,0.4); }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--secondary); }
+  .reviews-rating-box {
+    text-align: center; margin-bottom: 52px;
+    background: white; display: inline-block; padding: 28px 48px;
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .reviews-stars { font-size: 28px; color: #ffd700; letter-spacing: 3px; margin-bottom: 10px; }
+  .reviews-score { font-size: 3rem; font-weight: 800; font-family: 'Poppins',sans-serif; color: var(--primary); line-height: 1; }
+  .reviews-count { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+  .reviews-center { text-align: center; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review-card {
+    background: white; border-radius: var(--radius); padding: 30px 26px;
+    box-shadow: var(--shadow); transition: .3s; border: 1px solid transparent;
+    position: relative;
+  }
+  .review-card::before { content: '\201C'; position: absolute; top: 20px; right: 24px; font-size: 60px; color: var(--secondary); font-family: serif; line-height: 1; }
+  .review-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--border); }
+  .review-stars { color: #ffd700; font-size: 14px; margin-bottom: 14px; }
+  .review-text { font-size: 14px; line-height: 1.75; color: var(--text-muted); margin-bottom: 20px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 16px; font-family: 'Poppins',sans-serif;
+  }
+  .review-name { font-weight: 700; font-size: 14px; color: var(--primary); }
+  .review-meta { font-size: 12px; color: var(--text-muted); }
+
+  /* ── GALLERY (SMILE TRANSFORMATION) ── */
+  #smile-gallery { background: white; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .gallery-item { border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 4/3; position: relative; box-shadow: var(--shadow); }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .gallery-item:hover img { transform: scale(1.07); }
+  .gallery-item .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,76,129,0.7), transparent);
+    opacity: 0; transition: .3s; display: flex; align-items: flex-end; padding: 16px;
+  }
+  .gallery-item:hover .overlay { opacity: 1; }
+  .overlay span { color: white; font-size: 13px; font-weight: 600; font-family: 'Poppins',sans-serif; }
+
+  /* ── CLINIC GALLERY ── */
+  #clinic-gallery { background: var(--secondary); }
+  .clinic-gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .clinic-gallery-item { border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 1; box-shadow: var(--shadow); }
+  .clinic-gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .clinic-gallery-item:hover img { transform: scale(1.08); }
+
+  /* ── MAP ── */
+  #map { background: white; }
+  .map-wrap { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-hover); border: 3px solid var(--border); }
+  .map-wrap iframe { width: 100%; height: 450px; border: none; display: block; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--secondary); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; margin: 0 auto; }
+  .faq-item { background: white; border-radius: var(--radius-sm); box-shadow: var(--shadow); overflow: hidden; }
+  .faq-question {
+    padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-weight: 600; font-size: 14.5px; color: var(--primary);
+    gap: 12px; user-select: none; transition: .2s;
+  }
+  .faq-question:hover { background: var(--secondary); }
+  .faq-question i { font-size: 13px; color: var(--accent); transition: .3s; flex-shrink: 0; }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .faq-answer p { padding: 0 24px 20px; font-size: 14px; color: var(--text-muted); line-height: 1.75; border-top: 1px solid var(--border); padding-top: 14px; }
+  .faq-item.open .faq-question i { transform: rotate(180deg); }
+  .faq-item.open .faq-answer { max-height: 300px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a2540;
+    color: rgba(255,255,255,0.8);
+    padding: 70px 24px 0;
+  }
+  .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto; padding-bottom: 50px; }
+  .footer-brand .nav-logo { margin-bottom: 16px; }
+  .footer-brand .nav-logo-text { color: white; }
+  .footer-brand p { font-size: 13.5px; line-height: 1.75; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .footer-social { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; font-size: 15px; text-decoration: none; transition: .2s; }
+  .footer-social:hover { background: var(--accent); transform: translateY(-2px); }
+  .footer-col h4 { font-size: 14px; font-weight: 700; color: white; margin-bottom: 18px; letter-spacing: .3px; font-family: 'Poppins',sans-serif; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13.5px; transition: .2s; display: flex; align-items: center; gap: 6px; }
+  .footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+  .footer-contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; font-size: 13.5px; color: rgba(255,255,255,0.7); }
+  .footer-contact-item i { color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding: 20px 0; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: rgba(255,255,255,0.4); }
+
+  /* ── FLOATING BUTTONS ── */
+  .fab-whatsapp {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9000;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25d366; color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; text-decoration: none;
+    box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+    transition: .25s; animation: bounce 2s 2s ease-in-out infinite;
+  }
+  .fab-whatsapp:hover { transform: scale(1.12); box-shadow: 0 10px 40px rgba(37,211,102,0.6); }
+  .fab-call {
+    position: fixed; bottom: 98px; right: 28px; z-index: 9000;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--primary); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; text-decoration: none;
+    box-shadow: 0 6px 24px rgba(15,76,129,0.4);
+    transition: .25s; display: none;
+  }
+  .fab-call:hover { transform: scale(1.1); }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* ── STICKY MOBILE CALL BAR ── */
+  .mobile-call-bar {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 8000;
+    background: var(--primary); padding: 14px 20px;
+    align-items: center; justify-content: center; gap: 12px;
+    box-shadow: 0 -4px 20px rgba(15,76,129,0.25);
+  }
+  .mobile-call-bar a { color: white; text-decoration: none; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; font-family: 'Poppins',sans-serif; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2,1fr); }
+    .clinic-gallery-grid { grid-template-columns: repeat(2,1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 64px 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .appt-grid { grid-template-columns: 1fr; gap: 36px; }
+    .about-img { aspect-ratio: 16/9; }
+    .about-badge { bottom: -12px; right: 12px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .gallery-grid, .services-grid { grid-template-columns: repeat(2,1fr); }
+    .faq-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .mobile-call-bar { display: flex; }
+    .fab-whatsapp { bottom: 80px; }
+    .fab-call { display: flex; bottom: 148px; }
+    .hero-stats { gap: 28px; }
+    .hero-stat strong { font-size: 1.6rem; }
+    .appt-form-card { padding: 30px 24px; }
+    .clinic-gallery-grid { grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+    .reviews-rating-box { padding: 20px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-tooth"></i></div>
+      <div>
+        <div class="nav-logo-text">Infinity Dental</div>
+        <div class="nav-logo-sub">CLINIC · INDORE</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#smile-gallery">Gallery</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#appointment" class="nav-cta"><i class="fas fa-calendar-check"></i> Book Now</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About Us</a>
+  <a href="#services" onclick="toggleMenu()">Our Services</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#smile-gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#appointment" onclick="toggleMenu()" style="background:var(--primary);color:white;text-align:center;font-weight:700;border-radius:12px;margin-top:6px;"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-star"></i> Indore's Trusted Dental Care</div>
+    <h1>Modern Dental Care for a <span>Confident Smile</span></h1>
+    <p>Infinity Dental Clinic in Indore provides advanced dental treatments with a focus on comfort, precision, and beautiful smile results.</p>
+    <div class="hero-btns">
+      <a href="#appointment" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+      <a href="tel:9425088167" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call Now</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>12+</strong><span>Years Experience</span></div>
+      <div class="hero-stat"><strong>4.8★</strong><span>Google Rating</span></div>
+      <div class="hero-stat"><strong>5000+</strong><span>Happy Patients</span></div>
+      <div class="hero-stat"><strong>20+</strong><span>Services</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80" alt="Dentist with patient">
+        </div>
+        <div class="about-badge">
+          <strong>12+</strong>
+          <span>Years of<br>Excellence</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-tag">About Us</div>
+        <h2 class="section-title">Welcome to Infinity Dental Clinic</h2>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:18px;">Infinity Dental Clinic is dedicated to delivering high-quality dental treatments using modern equipment and patient-focused care. We create healthy and confident smiles through advanced dental solutions and comfortable treatment experiences.</p>
+        <p style="color:var(--text-muted);line-height:1.8;">Our team of experienced dental professionals uses the latest technology to ensure precise, pain-free, and long-lasting results for every patient.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-user-md"></i></div>
+            <div><h4>Expert Dentists</h4><p>Highly qualified & experienced dental professionals</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-microscope"></i></div>
+            <div><h4>Modern Technology</h4><p>Latest dental equipment & techniques</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <div><h4>Sterilized Clinic</h4><p>Highest hygiene & safety standards</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-heart"></i></div>
+            <div><h4>Patient Comfort</h4><p>Your comfort is our top priority</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">Our Dental Services</h2>
+      <p class="section-sub">Comprehensive dental care solutions tailored to your smile needs — from routine cleanings to full smile makeovers.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-teeth"></i></div>
+        <h3>Teeth Cleaning</h3>
+        <p>Professional scaling and polishing to remove plaque, tartar, and stains for a healthier, brighter smile.</p>
+        <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-syringe"></i></div>
+        <h3>Root Canal Treatment</h3>
+        <p>Pain-free root canal therapy to save your natural tooth and eliminate infection with precision and care.</p>
+        <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-star"></i></div>
+        <h3>Teeth Whitening</h3>
+        <p>Advanced teeth whitening treatments to lighten stains and give you a confident, dazzling smile.</p>
+        <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-tooth"></i></div>
+        <h3>Dental Implants</h3>
+        <p>Permanent, natural-looking dental implants to replace missing teeth and restore full oral function.</p>
+        <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-smile"></i></div>
+        <h3>Braces & Aligners</h3>
+        <p>Metal braces and clear aligners to straighten teeth and correct bite issues for a perfectly aligned smile.</p>
+        <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-magic"></i></div>
+        <h3>Smile Makeover</h3>
+        <p>Comprehensive smile transformation combining veneers, whitening, and contouring for your dream smile.</p>
+        <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── APPOINTMENT ── -->
+<section id="appointment">
+  <div class="container">
+    <div class="appt-grid">
+      <div class="appt-info reveal">
+        <div class="section-tag" style="background:rgba(255,255,255,0.15);color:#7ee8e8;border-color:rgba(255,255,255,0.2);">Appointments</div>
+        <h2 class="section-title">Book Your Dental Visit</h2>
+        <p class="section-sub">Schedule your visit with our dental experts. We're here to give you the best possible care.</p>
+        <div class="appt-perks">
+          <div class="appt-perk">
+            <div class="appt-perk-icon"><i class="fas fa-clock"></i></div>
+            <span>Flexible timings — Mon to Sat, 10 AM to 8 PM</span>
+          </div>
+          <div class="appt-perk">
+            <div class="appt-perk-icon"><i class="fas fa-phone-alt"></i></div>
+            <span>Instant confirmation call within 30 minutes</span>
+          </div>
+          <div class="appt-perk">
+            <div class="appt-perk-icon"><i class="fas fa-file-medical"></i></div>
+            <span>Free first consultation for new patients</span>
+          </div>
+          <div class="appt-perk">
+            <div class="appt-perk-icon"><i class="fas fa-parking"></i></div>
+            <span>Convenient parking available near the clinic</span>
+          </div>
+        </div>
+      </div>
+      <div class="appt-form-card reveal">
+        <h3><i class="fas fa-calendar-check" style="color:var(--accent)"></i> Request Appointment</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select>
+              <option value="">Select a service</option>
+              <option>Teeth Cleaning</option>
+              <option>Root Canal Treatment</option>
+              <option>Teeth Whitening</option>
+              <option>Dental Implants</option>
+              <option>Braces & Aligners</option>
+              <option>Smile Makeover</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Tell us about your dental concern..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()"><i class="fas fa-paper-plane"></i> Book Appointment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">Patient Reviews</div>
+      <h2 class="section-title">Trusted by Happy Patients</h2>
+      <div class="reviews-center" style="margin-top:28px;">
+        <div class="reviews-rating-box">
+          <div class="reviews-stars">★★★★★</div>
+          <div class="reviews-score">4.8</div>
+          <div class="reviews-count">Based on 180+ Google Reviews</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I had my root canal done here and it was completely painless. The doctor was very patient and explained everything clearly. The clinic is extremely clean and the staff is very friendly. Highly recommended!"</p>
+        <div class="review-author">
+          <div class="review-avatar">P</div>
+          <div>
+            <div class="review-name">Priya Sharma</div>
+            <div class="review-meta">Google Review · 2 weeks ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Got teeth whitening done at Infinity Dental and the results are amazing! My teeth are noticeably whiter and I feel so much more confident. The procedure took just about an hour. Best dental clinic in Indore!"</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div>
+            <div class="review-name">Rahul Verma</div>
+            <div class="review-meta">Google Review · 1 month ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My daughter got braces fitted here. The doctor is very thorough and follows up regularly. The treatment is affordable and the results after just a few months are clearly visible. We are very happy with the care given."</p>
+        <div class="review-author">
+          <div class="review-avatar">S</div>
+          <div>
+            <div class="review-name">Sunita Joshi</div>
+            <div class="review-meta">Google Review · 3 weeks ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SMILE TRANSFORMATION ── -->
+<section id="smile-gallery">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">Before & After</div>
+      <h2 class="section-title">Smile Transformation Results</h2>
+      <p class="section-sub">Real results from our patients. See the difference advanced dental care can make to your smile and confidence.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1606811972928-07e12e3c1b20?w=600&q=80" alt="Smile transformation 1">
+        <div class="overlay"><span>Smile Makeover</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffbb5b16abe?w=600&q=80" alt="Dental treatment">
+        <div class="overlay"><span>Teeth Whitening</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80" alt="Patient smiling">
+        <div class="overlay"><span>Dental Implants</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80" alt="Dental care">
+        <div class="overlay"><span>Veneers</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=80" alt="Dental procedure">
+        <div class="overlay"><span>Braces Result</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&q=80" alt="Happy patient">
+        <div class="overlay"><span>Complete Smile Makeover</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLINIC GALLERY ── -->
+<section id="clinic-gallery">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">Our Clinic</div>
+      <h2 class="section-title">State-of-the-Art Facilities</h2>
+      <p class="section-sub">A welcoming, hygienic, and fully equipped dental clinic designed for your comfort and safety.</p>
+    </div>
+    <div class="clinic-gallery-grid">
+      <div class="clinic-gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=500&q=80" alt="Clinic interior">
+      </div>
+      <div class="clinic-gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=500&q=80" alt="Dental chair">
+      </div>
+      <div class="clinic-gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80" alt="Dental equipment">
+      </div>
+      <div class="clinic-gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffbb5b16abe?w=500&q=80" alt="Patient care">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAP ── -->
+<section id="map">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title">Locate Our Clinic</h2>
+      <p class="section-sub">Conveniently located in Indore. Come visit us for a consultation or call to confirm directions.</p>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117966.34178888726!2d75.78788255!3d22.7195688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fcad1b410ddb%3A0x96ec4da356240f4!2sIndore%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <a href="https://maps.google.com/?q=Infinity+Dental+Clinic+Indore" target="_blank" class="btn btn-primary" style="display:inline-flex;background:var(--primary);color:white;">
+        <i class="fas fa-map-marker-alt"></i> Get Directions
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Have questions? We have answers. Here are the most common questions our patients ask.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Is root canal treatment painful?
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Modern root canal treatment is largely painless. We use local anaesthesia to numb the area completely before and during the procedure. Most patients report feeling little to no discomfort. Mild soreness for a day or two afterwards is normal and can be managed with over-the-counter pain relief.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How long does teeth whitening take?
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>In-clinic professional teeth whitening typically takes between 45 minutes to 1 hour per session. Many patients see significant results after just one session. Depending on the level of whitening desired and the initial shade of your teeth, 1–2 sessions are usually sufficient for excellent results.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How often should I visit a dentist?
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>We recommend visiting your dentist at least twice a year — every 6 months — for routine check-ups and professional cleanings. Regular visits help catch problems early, prevent cavities, and keep your gums and teeth in optimal health. Some patients with specific conditions may need more frequent visits.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Are braces suitable for adults?
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Absolutely! Braces and clear aligners are effective for patients of all ages. Adults commonly opt for clear aligners (like Invisalign) for a more discreet straightening solution. There is no age limit for orthodontic treatment as long as your teeth and gums are healthy. Our orthodontist will assess your case and recommend the best option for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+        <div class="nav-logo-icon"><i class="fas fa-tooth"></i></div>
+        <div>
+          <div class="nav-logo-text">Infinity Dental</div>
+          <div class="nav-logo-sub">CLINIC · INDORE</div>
+        </div>
+      </a>
+      <p>Delivering high-quality dental treatments in Indore with modern technology, experienced professionals, and a commitment to your comfort and smile.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919425088167" class="footer-social"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="footer-social"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about"><i class="fas fa-chevron-right" style="font-size:10px"></i> About Us</a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right" style="font-size:10px"></i> Services</a></li>
+        <li><a href="#reviews"><i class="fas fa-chevron-right" style="font-size:10px"></i> Patient Reviews</a></li>
+        <li><a href="#smile-gallery"><i class="fas fa-chevron-right" style="font-size:10px"></i> Gallery</a></li>
+        <li><a href="#appointment"><i class="fas fa-chevron-right" style="font-size:10px"></i> Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Dental Services</h4>
+      <ul>
+        <li><a href="#services"><i class="fas fa-chevron-right" style="font-size:10px"></i> Teeth Cleaning</a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right" style="font-size:10px"></i> Root Canal</a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right" style="font-size:10px"></i> Teeth Whitening</a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right" style="font-size:10px"></i> Dental Implants</a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right" style="font-size:10px"></i> Smile Makeover</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Details</h4>
+      <div class="footer-contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Infinity Dental Clinic, Indore, Madhya Pradesh, India</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fas fa-phone-alt"></i>
+        <a href="tel:9425088167" style="color:rgba(255,255,255,0.7);text-decoration:none;">+91 9425088167</a>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fas fa-clock"></i>
+        <span>Mon – Sat: 10:00 AM – 8:00 PM</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fab fa-whatsapp"></i>
+        <a href="https://wa.me/919425088167?text=Hello%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment." style="color:rgba(255,255,255,0.7);text-decoration:none;">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Infinity Dental Clinic. All rights reserved.</span>
+    <span>Designed for excellence in dental care · Indore, India</span>
+  </div>
+</footer>
+
+<!-- ── FLOATING BUTTONS ── -->
+<a href="https://wa.me/919425088167?text=Hello%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment." target="_blank" class="fab-whatsapp" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<a href="tel:9425088167" class="fab-call" title="Call Now">
+  <i class="fas fa-phone-alt"></i>
+</a>
+<div class="mobile-call-bar">
+  <a href="tel:9425088167"><i class="fas fa-phone-alt"></i> Call: 9425088167</a>
+  <a href="#appointment" style="background:var(--accent);padding:8px 18px;border-radius:8px;font-size:13px;"><i class="fas fa-calendar-check"></i> Book</a>
+</div>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    const m = document.getElementById('mobileMenu');
+    m.classList.toggle('open');
+  }
+
+  // FAQ accordion
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Form submit
+  function submitForm() {
+    alert('Thank you! Your appointment request has been submitted.\nWe will call you within 30 minutes to confirm.\n\nInfinity Dental Clinic – 9425088167');
+  }
+
+  // Scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 30 ? '0 4px 30px rgba(15,76,129,0.15)' : '0 2px 20px rgba(15,76,129,0.07)';
+  });
+</script>
+</body>
+</html>
